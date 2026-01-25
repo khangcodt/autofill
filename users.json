@@ -1,0 +1,18 @@
+{
+  "example.com": {
+    "url": "https://example.com/login",
+    "browser": "firefox",
+    "users": {
+      "john.doe": "e8d683e129e1c1518f9969dc8980cd5a",
+      "alice.smith": "e8d683e129e1c1518f9969dc8980cd5a"
+    }
+  },
+  "chess.com": {
+    "url": "https://www.chess.com/login_and_go?returnUrl=https://www.chess.com/",
+    "browser": "chrome",
+    "detect": true,
+    "users": {
+      "plainplayer": "a616a7ed5094b38c1d9f933e734896bb"
+    }
+  }
+}

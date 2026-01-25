@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Login App</title>
+</head>
+<body>
+  <h2>Auto Login</h2>
+  <label>Domain:
+    <select id="domainList" onchange="updateUsers()">
+      <option value="example.com">example.com</option>
+      <option value="chess.com">chess.com</option>
+    </select>
+  </label>
+  <br><br>
+  <label>Username:
+    <select id="userList"></select>
+  </label>
+  <br><br>
+  <button onclick="doLogin()">Login</button>
+
+  <script>
+    const userMap = {
+      "example.com": ["john.doe", "alice.smith"],
+      "chess.com": ["plainplayer"]
+    };
+
+    function updateUsers() {
+      const domain = document.getElementById("domainList").value;
+      const userList = document.getElementById("userList");
+      userList.innerHTML = "";
+      userMap[domain].forEach(user => {
+        const option = document.createElement("option");
+        option.value = user;
+        option.text = user;
+        userList.appendChild(option);
+      });
+    }
+
+    function doLogin() {
+      const domain = document.getElementById("domainList").value;
+      const username = document.getElementById("userList").value;
+      window.electronAPI.login(domain, username);
+    }
+
+    updateUsers();
+  </script>
+</body>
+</html>

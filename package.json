@@ -1,0 +1,12 @@
+{
+	"name": "auto-fill-app",
+	"version": "0.0.1",
+	"main": "main.js",
+	"scripts": {
+		"start": "electron ."
+	},
+	"dependencies": {
+		"electron": "37.2.4",
+		"playwright": "^1.54.1"
+	}
+}
